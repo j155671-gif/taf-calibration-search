@@ -76,6 +76,11 @@ h2 { margin: 7px 0 0; font-size: 31px; letter-spacing: -.045em; }
 .card-status { padding: 4px 8px; color: #3b7f67; background: #e8f6ef; border-radius: 5px; font-size: 10px; font-weight: 700; }
 .lab-card h3 { margin: 16px 0 6px; font-size: 20px; letter-spacing: -.03em; }
 .lab-name-en { margin: 0; color: #80938f; font-family: "DM Mono", monospace; font-size: 10px; }
+.lab-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; padding-top: 12px; border-top: 1px solid #edf2f0; }
+.lab-detail { min-width: 0; }
+.lab-detail-wide { grid-column: 1 / -1; }
+.lab-detail span { display: block; color: var(--muted); font-size: 10px; }
+.lab-detail strong { display: block; margin-top: 3px; color: var(--ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .item-row { display: flex; gap: 10px; margin-top: 17px; padding: 10px 0; border-top: 1px solid #edf2f0; }
 .item-code { flex: 0 0 auto; color: var(--teal); font-family: "DM Mono", monospace; font-size: 11px; font-weight: 500; }
 .item-name { color: var(--ink); font-size: 13px; font-weight: 700; }

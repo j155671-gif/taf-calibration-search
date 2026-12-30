@@ -72,7 +72,7 @@ function catalogCard(item) {
 }
 
 function labCard(lab) {
-  return `<article class="lab-card"><div class="card-top"><span class="card-number">TAF 實驗室 ${escapeHtml(lab.id)}</span><span class="card-status">認可</span></div><h3>${highlight(lab.org, state.query)}</h3><p class="lab-name-en">${highlight(lab.lab, state.query)}</p><div class="scope-list-preview"><div class="item-row"><span class="item-code">${escapeHtml(lab.region)}</span><div><span class="item-name">認證單位</span><span class="item-alias">${escapeHtml(lab.address)}<br />聯絡人：${escapeHtml(lab.contact || '—')}　${escapeHtml(lab.phone || '')}</span></div></div></div><div class="card-bottom"><span class="location">${escapeHtml(lab.lab)}</span><a class="detail-button" href="${escapeHtml(lab.url)}" target="_blank" rel="noreferrer">查看官方認可範圍 ↗</a></div></article>`;
+  return `<article class="lab-card"><div class="card-top"><span class="card-number">認證編號 ${escapeHtml(lab.id)}</span><span class="card-status">認可</span></div><h3>${highlight(lab.lab, state.query)}</h3><p class="lab-name-en">認證單位：${highlight(lab.org, state.query)}</p><div class="lab-details"><div class="lab-detail"><span>地區</span><strong>${escapeHtml(lab.region)}</strong></div><div class="lab-detail"><span>聯絡電話</span><strong>${escapeHtml(lab.phone || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>聯絡人</span><strong>${escapeHtml(lab.contact || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>地址</span><strong>${escapeHtml(lab.address || '未提供')}</strong></div></div><div class="card-bottom"><span class="location">TAF 官方認證實驗室</span><a class="detail-button" href="${escapeHtml(lab.url)}" target="_blank" rel="noreferrer">查看官方認可範圍 ↗</a></div></article>`;
 }
 
 function render() {
