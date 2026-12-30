@@ -72,15 +72,15 @@ h2 { margin: 7px 0 0; font-size: 31px; letter-spacing: -.045em; }
 .lab-card { position: relative; display: flex; flex-direction: column; min-height: 267px; padding: 23px 23px 19px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 15px rgba(33, 85, 78, .025); transition: .2s ease; }
 .lab-card:hover { border-color: #a5d4c9; box-shadow: 0 13px 28px rgba(22, 65, 60, .08); transform: translateY(-2px); }
 .card-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-.card-number { color: #8ba49e; font-family: "DM Mono", monospace; font-size: 11px; }
-.card-status { padding: 4px 8px; color: #3b7f67; background: #e8f6ef; border-radius: 5px; font-size: 10px; font-weight: 700; }
-.lab-card h3 { margin: 16px 0 6px; font-size: 20px; letter-spacing: -.03em; }
-.lab-name-en { margin: 0; color: #80938f; font-family: "DM Mono", monospace; font-size: 10px; }
-.lab-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; padding-top: 12px; border-top: 1px solid #edf2f0; }
+.card-number { color: #3f766f; font-family: "DM Mono", monospace; font-size: 13px; font-weight: 500; }
+.card-status { padding: 5px 10px; color: #146c5d; background: #d9f3e9; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.lab-card h3 { margin: 16px 0 7px; color: #123f3b; font-size: 23px; letter-spacing: -.03em; line-height: 1.35; }
+.lab-name-en { margin: 0; color: #14786d; font-family: "Noto Sans TC", sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6; }
+.lab-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 17px; padding: 14px; background: #f0faf6; border: 1px solid #d9eee7; border-radius: 10px; }
 .lab-detail { min-width: 0; }
 .lab-detail-wide { grid-column: 1 / -1; }
-.lab-detail span { display: block; color: var(--muted); font-size: 10px; }
-.lab-detail strong { display: block; margin-top: 3px; color: var(--ink); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.lab-detail span { display: block; color: #46736d; font-size: 12px; font-weight: 700; }
+.lab-detail strong { display: block; margin-top: 4px; color: #173f3b; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
 .item-row { display: flex; gap: 10px; margin-top: 17px; padding: 10px 0; border-top: 1px solid #edf2f0; }
 .item-code { flex: 0 0 auto; color: var(--teal); font-family: "DM Mono", monospace; font-size: 11px; font-weight: 500; }
 .item-name { color: var(--ink); font-size: 13px; font-weight: 700; }
@@ -88,7 +88,7 @@ h2 { margin: 7px 0 0; font-size: 31px; letter-spacing: -.045em; }
 .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 12px; }
 .location { color: var(--muted); font-size: 11px; }
 .location::before { content: "⌖"; margin-right: 5px; color: var(--orange); font-size: 15px; }
-.detail-button { padding: 7px 10px; color: var(--teal); background: transparent; border: 1px solid #c9e2da; border-radius: 7px; font-size: 11px; font-weight: 700; }
+.detail-button { padding: 8px 11px; color: #0f766e; background: #f2fbf8; border: 1px solid #a9d8cb; border-radius: 7px; font-size: 12px; font-weight: 700; }
 .detail-button:hover { background: var(--mint); }
 .empty-state { padding: 70px 20px; text-align: center; color: var(--muted); background: rgba(255,255,255,.6); border: 1px dashed #cdded9; border-radius: 14px; }
 .empty-icon { color: var(--teal); font-size: 40px; }
