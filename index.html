@@ -13,86 +13,46 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="回到首頁">
-        <span class="brand-mark">TAF</span>
-        <span><strong>校正實驗室</strong><small>語音模糊查詢</small></span>
-      </a>
-      <a class="official-link" href="https://www.taftw.org.tw/directory/scheme/calLab/list/" target="_blank" rel="noreferrer">前往 TAF 官方名錄 <span>↗</span></a>
+      <a class="brand" href="#top" aria-label="回到首頁"><span class="brand-mark">TAF</span><span><strong>校正實驗室查詢</strong><small>官方儀器分類與認證實驗室名錄</small></span></a>
+      <a class="official-link" href="https://www.taftw.org.tw/directory/scheme/calLab/search/" target="_blank" rel="noreferrer">開啟 TAF 官方查詢 <span>↗</span></a>
     </header>
 
     <main id="top">
       <section class="hero">
-        <div class="eyebrow"><span class="pulse"></span> ISO/IEC 17025 · 校正領域</div>
-        <h1>找到能校正<br /><em>你手上儀器</em>的實驗室</h1>
-        <p class="hero-copy">輸入儀器名稱、認證編號或關鍵字，也可以直接說出來。系統會從認證範圍中找出最符合的校正實驗室。</p>
+        <div class="eyebrow"><span class="pulse"></span> ISO/IEC 17025 · 校正實驗室</div>
+        <h1>用儀器名稱找對<br /><em>校正項目</em>與實驗室</h1>
+        <p class="hero-copy">已匯入 TAF-CNLA-D01 官方校正領域認證類別／項目與代碼，並整合 TAF 校正實驗室名錄。可直接輸入「電表」、「萬用電表」、「示波器」、「壓力錶」或任何儀器名稱查找。</p>
 
         <div class="search-panel" role="search">
           <div class="search-field-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" autocomplete="off" placeholder="試試「噪音計」、「溫度計」或「KB2004」" aria-label="搜尋儀器或認證資料" />
-            <button id="voiceButton" class="voice-button" type="button" aria-label="開始語音輸入" title="語音輸入"><span class="mic-icon">●</span><span class="voice-label">語音</span></button>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="輸入儀器，例如：電表、噪音計、示波器、溫濕度計" aria-label="搜尋儀器或實驗室" />
+            <button id="voiceButton" class="voice-button" type="button" aria-label="語音搜尋" title="語音搜尋"><span class="mic-icon">●</span><span class="voice-label">語音輸入</span></button>
           </div>
-          <div id="voiceStatus" class="voice-status" aria-live="polite">按下語音後說出儀器名稱</div>
-          <div class="chips" aria-label="熱門搜尋">
-            <button class="chip" type="button" data-query="噪音計">噪音計 <span>KB2004</span></button>
-            <button class="chip" type="button" data-query="聲音校正器">聲音校正器</button>
-            <button class="chip" type="button" data-query="振動計">振動計</button>
-            <button class="chip" type="button" data-query="照度計">照度計</button>
+          <div id="voiceStatus" class="voice-status" aria-live="polite">可用文字或語音輸入儀器名稱</div>
+          <div class="chips" aria-label="熱門查詢">
+            <button class="chip" type="button" data-query="電表">數位電表<span>電表／萬用電表</span></button>
+            <button class="chip" type="button" data-query="噪音計">噪音計<span>聲級計</span></button>
+            <button class="chip" type="button" data-query="示波器">示波器<span>Oscilloscope</span></button>
+            <button class="chip" type="button" data-query="溫濕度計">溫濕度計<span>溫度／濕度</span></button>
           </div>
         </div>
-        <div class="search-hint"><span class="kbd">Enter</span> 即時搜尋 <span class="dot-sep">·</span> 支援中英文、代碼與同義詞</div>
+        <div class="search-hint"><span class="kbd">Enter</span> 即時篩選 <span class="dot-sep">·</span> 支援中文、英文、代碼與常用別名</div>
       </section>
 
       <section class="results-section" aria-labelledby="resultsTitle">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">SEARCH RESULTS</div>
-            <h2 id="resultsTitle">認證實驗室</h2>
-          </div>
-          <div class="result-meta"><strong id="resultCount">0</strong> 間符合 <span class="meta-divider"></span><span id="dataCount">0</span> 筆資料</div>
-        </div>
-
-        <div class="toolbar">
-          <div class="filter-group" role="group" aria-label="篩選地區">
-            <span class="filter-label">地區</span>
-            <button class="filter active" type="button" data-region="all">全部</button>
-            <button class="filter" type="button" data-region="北部">北部</button>
-            <button class="filter" type="button" data-region="桃園">桃園</button>
-            <button class="filter" type="button" data-region="新竹">新竹</button>
-            <button class="filter" type="button" data-region="其他">其他</button>
-          </div>
-          <label class="onsite-toggle"><input id="onsiteOnly" type="checkbox" /><span class="toggle-track"></span>包含遊校</label>
-        </div>
-
-        <div id="emptyState" class="empty-state" hidden>
-          <div class="empty-icon">⌁</div>
-          <h3>找不到完全相符的結果</h3>
-          <p>試試較短的關鍵字，例如「聲音」、「溫度」或「計」。</p>
-        </div>
+        <div class="section-head"><div><div class="section-kicker">SEARCH RESULTS</div><h2 id="resultsTitle">官方校正項目與實驗室</h2></div><div class="result-meta"><strong id="resultCount">0</strong> 筆結果 <span class="meta-divider"></span><span id="dataCount">0</span> 個校正項目 <span class="meta-divider"></span><span id="instrumentCount">0</span> 個官方項目</div></div>
+        <div class="toolbar"><div class="filter-group" role="group" aria-label="地區篩選"><span class="filter-label">地區</span><button class="filter active" type="button" data-region="all">全部</button><button class="filter" type="button" data-region="北部">北部</button><button class="filter" type="button" data-region="中部">中部</button><button class="filter" type="button" data-region="南部">南部</button><button class="filter" type="button" data-region="東部">東部</button></div></div>
+        <div id="emptyState" class="empty-state" hidden><div class="empty-icon">⌁</div><h3>找不到符合的項目</h3><p>可以換用同義詞、英文名稱或直接到 TAF 官方名錄進行進階查詢。</p><a class="official-button" href="https://www.taftw.org.tw/directory/scheme/calLab/search/" target="_blank" rel="noreferrer">前往 TAF 官方查詢</a></div>
         <div id="resultsGrid" class="results-grid"></div>
       </section>
 
-      <section class="how-it-works">
-        <div class="section-kicker">HOW IT WORKS</div>
-        <h2>讓認證資料更容易被找到</h2>
-        <div class="steps">
-          <div class="step"><span>01</span><h3>說出或輸入</h3><p>支援口語、中文、英文、認證代碼與常見別名。</p></div>
-          <div class="step"><span>02</span><h3>模糊比對</h3><p>同時比對儀器名稱、校正方法、量測條件與機構名稱。</p></div>
-          <div class="step"><span>03</span><h3>回到官方</h3><p>每張結果卡都保留 TAF 官方認證頁，方便確認最新狀態。</p></div>
-        </div>
-      </section>
+      <section class="how-it-works"><div class="section-kicker">HOW IT WORKS</div><h2>從儀器名稱到認證實驗室</h2><div class="steps"><div class="step"><span>01</span><h3>輸入儀器名稱</h3><p>輸入電表、萬用電表、噪音計、示波器等中文或英文名稱。</p></div><div class="step"><span>02</span><h3>比對官方分類</h3><p>結果會顯示 TAF 官方分類、認可項目代碼與常用別名。</p></div><div class="step"><span>03</span><h3>查看實驗室名錄</h3><p>點選實驗室卡片可開啟 TAF 官方認可範圍，確認實際量測範圍與方法。</p></div></div></section>
     </main>
-
-    <footer class="footer">
-      <div><span class="footer-mark">TAF</span> 資料來源：<a href="https://www.taftw.org.tw/directory/scheme/calLab/list/" target="_blank" rel="noreferrer">財團法人全國認證基金會・ISO/IEC 17025 校正實驗室名錄</a></div>
-      <div class="footer-note">本頁為查詢輔助工具；委託前請以官方頁面揭示的最新認證範圍與有效期間為準。</div>
-    </footer>
+    <footer class="footer"><div><span class="footer-mark">TAF</span> 官方資料匯入 <span class="dot-sep">·</span> <a href="https://www.taftw.org.tw/directory/scheme/calLab/search/" target="_blank" rel="noreferrer">TAF 校正實驗室名錄</a></div><div class="footer-note">項目分類來源：TAF-CNLA-D01（2025/10/31）</div></footer>
   </div>
-
-  <dialog id="detailDialog" class="detail-dialog">
-    <div id="detailContent"></div>
-    <button class="dialog-close" type="button" aria-label="關閉">×</button>
-  </dialog>
+  <script src="official-labs.js"></script>
+  <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
