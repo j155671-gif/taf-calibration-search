@@ -71,8 +71,17 @@ function catalogCard(item) {
   return `<article class="lab-card catalog-card"><div class="card-top"><span class="card-number">TAF 項目 ${escapeHtml(item.code)}</span><span class="card-status">官方分類</span></div><h3>${highlight(item.name, state.query)}</h3><p class="lab-name-en">${escapeHtml(item.en)}</p><div class="scope-list-preview"><div class="item-row"><span class="item-code">${escapeHtml(item.categoryCode)}-${escapeHtml(item.groupCode)}</span><div><span class="item-name">${escapeHtml(item.category)}／${escapeHtml(item.group)}</span><span class="item-alias">常用別名：${escapeHtml(aliasText || '—')}</span></div></div></div><div class="card-bottom"><span class="location">TAF-CNLA-D01 · 2025/10/31</span><a class="detail-button" href="${officialSearchUrl}" target="_blank" rel="noreferrer">到官方名錄查實驗室 ↗</a></div></article>`;
 }
 
+function scopeMarkup(lab) {
+  const scopes = (Array.isArray(lab.scopes) ? lab.scopes : []).map(scope => {
+    if (typeof scope === 'string') return scope;
+    return [scope.code, scope.item || scope.name].filter(Boolean).join('　');
+  }).filter(Boolean).slice(0, 24);
+  if (!scopes.length) return '<div class="scope-panel"><div class="scope-title">認證校正項目</div><div class="scope-empty">完整項目、校正方法與量測範圍，請開啟下方 TAF 官方認可範圍確認。</div></div>';
+  return `<div class="scope-panel"><div class="scope-title">認證校正項目</div><div class="scope-chips">${scopes.map(scope => `<span class="scope-chip${state.query && normalize(scope).includes(normalize(state.query)) ? ' match' : ''}">${highlight(scope, state.query)}</span>`).join('')}</div></div>`;
+}
+
 function labCard(lab) {
-  return `<article class="lab-card"><div class="card-top"><span class="card-number">認證編號 ${escapeHtml(lab.id)}</span><span class="card-status">認可</span></div><h3>${highlight(lab.lab, state.query)}</h3><p class="lab-name-en">認證單位：${highlight(lab.org, state.query)}</p><div class="lab-details"><div class="lab-detail"><span>地區</span><strong>${escapeHtml(lab.region)}</strong></div><div class="lab-detail"><span>聯絡電話</span><strong>${escapeHtml(lab.phone || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>聯絡人</span><strong>${escapeHtml(lab.contact || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>地址</span><strong>${escapeHtml(lab.address || '未提供')}</strong></div></div><div class="card-bottom"><span class="location">TAF 官方認證實驗室</span><a class="detail-button" href="${escapeHtml(lab.url)}" target="_blank" rel="noreferrer">查看官方認可範圍 ↗</a></div></article>`;
+  return `<article class="lab-card"><div class="card-top"><span class="card-number">認證編號 ${escapeHtml(lab.id)}</span><span class="card-status">認可</span></div><h3>${highlight(lab.lab, state.query)}</h3><p class="lab-name-en">認證單位：${highlight(lab.org, state.query)}</p><div class="lab-details"><div class="lab-detail"><span>地區</span><strong>${escapeHtml(lab.region)}</strong></div><div class="lab-detail"><span>聯絡電話</span><strong>${escapeHtml(lab.phone || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>聯絡人</span><strong>${escapeHtml(lab.contact || '未提供')}</strong></div><div class="lab-detail lab-detail-wide"><span>地址</span><strong>${escapeHtml(lab.address || '未提供')}</strong></div></div>${scopeMarkup(lab)}<div class="card-bottom"><span class="location">TAF 官方認證實驗室</span><a class="detail-button" href="${escapeHtml(lab.url)}" target="_blank" rel="noreferrer">查看官方認可範圍 ↗</a></div></article>`;
 }
 
 function render() {
