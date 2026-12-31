@@ -1,5 +1,7 @@
-const catalog = window.TAF_CATALOG || [];
-const officialLabs = (window.TAF_LABS || []).map(lab => ({
+const catalogSource = Array.isArray(window.TAF_CATALOG) ? window.TAF_CATALOG : window.TAF_CATALOG?.value;
+const labsSource = Array.isArray(window.TAF_LABS) ? window.TAF_LABS : window.TAF_LABS?.value;
+const catalog = Array.isArray(catalogSource) ? catalogSource : [];
+const officialLabs = (Array.isArray(labsSource) ? labsSource : []).map(lab => ({
   ...lab,
   region: inferRegion(lab.address),
   scopes: Array.isArray(lab.scopes) ? lab.scopes : []
